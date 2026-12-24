@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tat-universal-database-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "DATABASE_PROVIDER": "mysql",
+    "AUTH_MODE": "jwt",
+    "ALLOWED_ORIGINS": "*",
+    "ALLOWED_TABLES": "tat_stream",
+    "ALLOWED_OPERATIONS": "read,create,update,delete",
+    "MAX_PAGE_SIZE": "100",
+    "MAX_BULK_ROWS": "100"
+  },
+  "hyperdrive": [
+    { "binding": "MYSQL", "id": "REPLACE_WITH_YOUR_HYPERDRIVE_ID" }
+  ]
+}
