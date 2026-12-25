@@ -34,18 +34,18 @@ export class SupabaseAdapter implements DatabaseAdapter {
     return {data:await this.call(table,"GET",p)};
   }
   async findById(table:string,id:string) {
-    const p=this.params([{column:"id",op:"eq",value:id}]);p.set("limit","1");
+    const p=this.params([{column:"sn",op:"eq",value:id}]);p.set("limit","1");
     const rows=await this.call(table,"GET",p);return rows[0]??null;
   }
   async insert(table:string,rows:Row[]) {
     return this.call(table,"POST",new URLSearchParams({select:"*"}),rows,"return=representation");
   }
   async update(table:string,id:string,data:Row) {
-    const p=this.params([{column:"id",op:"eq",value:id}]);
+    const p=this.params([{column:"sn",op:"eq",value:id}]);
     return this.call(table,"PATCH",p,data,"return=representation");
   }
   async delete(table:string,id:string) {
-    const p=this.params([{column:"id",op:"eq",value:id}]);
+    const p=this.params([{column:"sn",op:"eq",value:id}]);
     return this.call(table,"DELETE",p,undefined,"return=representation");
   }
   async count(table:string,filters:Filter[]) {
